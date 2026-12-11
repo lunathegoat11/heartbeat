@@ -34,8 +34,12 @@ Your Mac runs hundreds of processes. Heartbeat folds them into the apps they bel
 **Or with Homebrew:**
 
 ```bash
+brew tap lunathegoat11/tap
+brew trust --cask lunathegoat11/tap/heartbeat
 brew install --cask lunathegoat11/tap/heartbeat
 ```
+
+The middle line tells Homebrew you trust this one cask from a personal tap. Newer Homebrew asks for that before installing from any tap that isn't its own.
 
 **First launch:** right-click Heartbeat in Applications and choose **Open**, then **Open** again. Heartbeat is free and isn't signed with a paid Apple developer certificate, so macOS asks once. If macOS says the app "is damaged", run `xattr -dr com.apple.quarantine /Applications/Heartbeat.app` and open it again.
 
