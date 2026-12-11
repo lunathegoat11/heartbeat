@@ -72,7 +72,8 @@ import Testing
 }
 
 @Suite struct SensorTests {
-    @Test func smcOpensAndReadsKeyCount() throws {
+    @Test(.disabled(if: ProcessInfo.processInfo.environment["CI"] != nil, "CI runners are virtual machines with no SMC"))
+    func smcOpensAndReadsKeyCount() throws {
         let smc = try #require(SMC())
         #expect((smc.read("#KEY") ?? 0) > 10)
     }
